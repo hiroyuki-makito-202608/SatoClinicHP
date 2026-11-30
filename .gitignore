@@ -1,0 +1,6 @@
+.env
+backend/target/
+backend/.mvn-cache/
+.maven-bootstrap/
+.maven-cache/
+
