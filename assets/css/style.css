@@ -122,7 +122,7 @@ a { color: inherit; }
 .access-section { padding-bottom: 70px; }
 .subheading { margin: 0 0 18px; padding-bottom: 7px; border-bottom: 1px solid var(--line); font-size: calc(16px + var(--font-increase)); font-weight: 600; }
 .access-overview { display: grid; grid-template-columns: minmax(280px, 430px) 1fr; gap: 34px; align-items: center; }
-.map-image { width: 100%; aspect-ratio: 1.55 / 1; object-fit: cover; }
+.google-map { display: block; width: 100%; aspect-ratio: 1.55 / 1; border: 0; }
 .access-overview h4 { margin: 0 0 8px; font-size: calc(17px + var(--font-increase)); }
 .access-overview p, .access-detail-grid p { margin: 5px 0; font-size: calc(13px + var(--font-increase)); }
 .access-detail-grid { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 34px; }
@@ -237,7 +237,7 @@ a { color: inherit; }
   .staff-card p { font-size: calc(11px + var(--font-increase)); }
   .subheading { margin-bottom: 12px; font-size: calc(14px + var(--font-increase)); }
   .access-overview { grid-template-columns: 1fr; gap: 15px; }
-  .map-image { aspect-ratio: 1.45 / 1; }
+  .google-map { aspect-ratio: 1.45 / 1; }
   .access-overview p, .access-detail-grid p { font-size: calc(11px + var(--font-increase)); }
   .access-detail-grid { grid-template-columns: 1fr; gap: 26px; margin-top: 26px; }
   .hours-table.compact { min-width: 550px; }
