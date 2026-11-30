@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>予約完了｜佐藤医院</title>
+  <title>予約完了（Render公開時はメール通知停止）｜佐藤医院</title>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/appointments.css">
   <script src="./assets/js/appointment-complete.js" defer></script>
@@ -16,7 +16,8 @@
   </div></header>
   <main class="appointment-main">
     <section class="appointment-card" aria-labelledby="completion-title">
-      <h1 id="completion-title">予約が確定しました</h1>
+      <h1 id="completion-title">予約が確定しました <span class="mail-status-title-note">（Render公開時は院内メール通知停止）</span></h1>
+      <p class="appointment-notice">Render公開時は院内メール通知を停止します。予約結果はこの画面でご確認ください。</p>
       <p data-notification-status class="form-note" role="status"></p>
       <div data-confirmation class="booking-result"></div>
       <p class="form-note">予約番号を控えてください。予約の確認・変更・キャンセルに必要です。</p>

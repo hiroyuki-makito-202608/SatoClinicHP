@@ -2,6 +2,7 @@
 .appointment-main { width: min(900px, calc(100% - 36px)); margin: 0 auto; padding: 44px 0 64px; }
 .appointment-heading { margin: 0 auto 28px; text-align: center; }
 .appointment-heading h1 { margin: 0 0 8px; color: var(--green-dark, #236448); font-size: 2rem; }
+.mail-status-title-note { display: block; margin-top: 5px; font-size: .55em; font-weight: 500; }
 .appointment-heading p { margin: 8px 0; }
 .appointment-notice, .form-note { color: #52665b; font-size: .92rem; }
 .appointment-card { margin: 22px 0; padding: 26px clamp(18px, 5vw, 42px); border: 1px solid #d8e4dc; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(20,60,40,.06); }

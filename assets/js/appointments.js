@@ -232,7 +232,8 @@
         date: result.date,
         startTime: result.startTime,
         endTime: result.endTime,
-        notificationSent: result.notificationSent
+        notificationSent: result.notificationSent,
+        mailNotificationsEnabled: result.mailNotificationsEnabled
       };
       try {
         sessionStorage.setItem('satoclinic.lastAppointment', JSON.stringify(confirmation));

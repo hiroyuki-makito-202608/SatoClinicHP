@@ -4,18 +4,22 @@ import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
+import jp.satoclinic.backend.mail.MailNotificationPolicy;
 
 @Service
 public class AppointmentNotificationService {
     private static final String RECIPIENT = "202608_aw_makito@x-ide.sakura.ne.jp";
 
     private final JavaMailSender mailSender;
+    private final MailNotificationPolicy mailPolicy;
 
-    public AppointmentNotificationService(JavaMailSender mailSender) {
+    public AppointmentNotificationService(JavaMailSender mailSender, MailNotificationPolicy mailPolicy) {
         this.mailSender = mailSender;
+        this.mailPolicy = mailPolicy;
     }
 
     public boolean send(String event, AppointmentRecord appointment, String previousSlot) {
+        if (!mailPolicy.enabled()) return false;
         SimpleMailMessage mail = new SimpleMailMessage();
         mail.setTo(RECIPIENT);
         mail.setSubject("佐藤医院 予約通知（" + event + "）");
@@ -36,5 +40,9 @@ public class AppointmentNotificationService {
         } catch (MailException exception) {
             return false;
         }
+    }
+
+    public boolean mailNotificationsEnabled() {
+        return mailPolicy.enabled();
     }
 }

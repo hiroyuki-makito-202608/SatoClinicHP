@@ -60,11 +60,12 @@ public class AppointmentService {
             throw new AppointmentConflictException();
         }
         boolean notified = notifications.send("新規予約", appointment, null);
-        return AppointmentConfirmation.from(appointment, notified);
+        return AppointmentConfirmation.from(appointment, notified, notifications.mailNotificationsEnabled());
     }
 
     public AppointmentConfirmation lookup(AppointmentIdentityRequest request) {
-        return AppointmentConfirmation.from(find(request.bookingNumber(), request.phone()), null);
+        return AppointmentConfirmation.from(find(request.bookingNumber(), request.phone()), null,
+                notifications.mailNotificationsEnabled());
     }
 
     public AppointmentConfirmation change(AppointmentChangeRequest request) {
@@ -80,14 +81,14 @@ public class AppointmentService {
                 previous.email(), previous.appointmentType(), startsAt, previous.createdAt());
         String previousSlot = previous.startsAt().toLocalDate() + " " + previous.startsAt().toLocalTime();
         boolean notified = notifications.send("予約変更", changed, previousSlot);
-        return AppointmentConfirmation.from(changed, notified);
+        return AppointmentConfirmation.from(changed, notified, notifications.mailNotificationsEnabled());
     }
 
     public AppointmentConfirmation cancel(AppointmentIdentityRequest request) {
         AppointmentRecord appointment = find(request.bookingNumber(), request.phone());
         if (repository.delete(request.bookingNumber(), request.phone()) == 0) throw new AppointmentNotFoundException();
         boolean notified = notifications.send("予約キャンセル", appointment, null);
-        return AppointmentConfirmation.from(appointment, notified);
+        return AppointmentConfirmation.from(appointment, notified, notifications.mailNotificationsEnabled());
     }
 
     public List<AppointmentAdminItem> all() {

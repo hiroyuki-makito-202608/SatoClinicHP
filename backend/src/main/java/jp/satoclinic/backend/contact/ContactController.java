@@ -1,13 +1,11 @@
 package jp.satoclinic.backend.contact;
 
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -19,9 +17,9 @@ public class ContactController {
     }
 
     @PostMapping("/api/contact")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void send(@Valid @RequestBody ContactRequest request) {
-        service.send(request);
+    public ContactResponse send(@Valid @RequestBody ContactRequest request) {
+        boolean sent = service.send(request);
+        return new ContactResponse(sent, service.mailNotificationsEnabled());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

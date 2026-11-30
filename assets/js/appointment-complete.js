@@ -39,7 +39,11 @@
     row.textContent = `${label}：${value}`;
     content.append(row);
   }
-  notification.textContent = confirmation.notificationSent === false
-    ? '予約は確定しました。院内通知メールを送信できませんでした。'
+  const notificationSent = confirmation.notificationSent !== false && confirmation.notificationSent !== 'false';
+  const mailNotificationsEnabled = confirmation.mailNotificationsEnabled !== false && confirmation.mailNotificationsEnabled !== 'false';
+  notification.textContent = !notificationSent && !mailNotificationsEnabled
+    ? '予約は確定しました。Render公開環境では院内通知メールを停止しています。'
+    : !notificationSent
+      ? '予約は確定しましたが、院内通知メールを送信できませんでした。開発環境のMailpitをご確認ください。'
     : '予約内容をご確認ください。';
 })();
