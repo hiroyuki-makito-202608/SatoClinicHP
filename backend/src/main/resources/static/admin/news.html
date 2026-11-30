@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お知らせ管理 | 佐藤医院</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, "Yu Gothic", sans-serif; color: #263b32; background: #f5faf7; }
+    body { max-width: 960px; margin: 0 auto; padding: 24px; }
+    h1, h2 { color: #087a3d; }
+    form, article { background: white; border: 1px solid #d5e5dc; border-radius: 8px; padding: 18px; margin: 16px 0; }
+    label { display: grid; gap: 5px; margin: 12px 0; font-weight: 600; }
+    input, textarea, select, button { font: inherit; padding: 8px; }
+    textarea { min-height: 120px; resize: vertical; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    button { cursor: pointer; margin: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 4px; }
+    .archived { opacity: .7; }
+    #message { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <h1>お知らせ管理</h1>
+  <p>公開中のお知らせは発表日の新しい順で表示されます。追加時、古い公開分は自動でアーカイブされます。</p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <form id="news-form">
+    <h2 id="form-heading">お知らせを追加</h2>
+    <input id="news-id" type="hidden">
+    <label>タイトル<input id="title" maxlength="200" required></label>
+    <label>本文<textarea id="body" maxlength="10000" required></textarea></label>
+    <div class="fields">
+      <label>発表日<input id="announcement-date" type="date" required></label>
+      <label>更新日<input id="updated-at" type="datetime-local"><span>空欄なら保存時に自動更新します。</span></label>
+      <label>公開状態<select id="published"><option value="true">公開</option><option value="false">アーカイブ</option></select></label>
+    </div>
+    <button type="submit">保存</button>
+    <button id="cancel-edit" type="button" hidden>編集を取り消す</button>
+  </form>
+  <h2>お知らせ一覧</h2>
+  <div id="news-list" aria-live="polite"></div>
+  <script>
+    const endpoint = "/api/admin/news";
+    const form = document.querySelector("#news-form");
+    const message = document.querySelector("#message");
+    const list = document.querySelector("#news-list");
+    const dateText = (value) => new Intl.DateTimeFormat("ja-JP").format(new Date(value));
+
+    async function request(url = endpoint, options = {}) {
+      const response = await fetch(url, { ...options, headers: { "Content-Type": "application/json", ...options.headers } });
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(detail || `HTTP ${response.status}`);
+      }
+      return response.status === 204 ? null : response.json();
+    }
+
+    function setMessage(text, isError = false) {
+      message.textContent = text;
+      message.style.color = isError ? "#b42318" : "#087a3d";
+    }
+
+    function clearForm() {
+      form.reset();
+      document.querySelector("#news-id").value = "";
+      document.querySelector("#updated-at").value = "";
+      document.querySelector("#form-heading").textContent = "お知らせを追加";
+      document.querySelector("#cancel-edit").hidden = true;
+    }
+
+    function startEdit(item) {
+      document.querySelector("#news-id").value = item.id;
+      document.querySelector("#title").value = item.title;
+      document.querySelector("#body").value = item.body;
+      document.querySelector("#announcement-date").value = item.announcementDate;
+      document.querySelector("#updated-at").value = "";
+      document.querySelector("#published").value = String(item.published);
+      document.querySelector("#form-heading").textContent = "お知らせを編集";
+      document.querySelector("#cancel-edit").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function loadNews() {
+      list.replaceChildren();
+      const items = await request();
+      if (items.length === 0) {
+        list.textContent = "お知らせはまだ登録されていません。";
+        return;
+      }
+      for (const item of items) {
+        const article = document.createElement("article");
+        if (!item.published) article.classList.add("archived");
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+        const details = document.createElement("p");
+        details.textContent = `${item.published ? "公開中" : "アーカイブ"} ・ 発表日 ${dateText(item.announcementDate)} ・ 更新日 ${dateText(item.updatedAt)}`;
+        const body = document.createElement("p");
+        body.textContent = item.body;
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.textContent = "編集";
+        edit.addEventListener("click", () => startEdit(item));
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.textContent = item.published ? "アーカイブ" : "再公開";
+        toggle.addEventListener("click", async () => {
+          try {
+            await request(`${endpoint}/${item.id}/publication?published=${!item.published}`, { method: "PUT" });
+            setMessage(item.published ? "アーカイブしました。" : "再公開しました。");
+            await loadNews();
+          } catch (error) { setMessage(error.message, true); }
+        });
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "完全削除";
+        remove.addEventListener("click", async () => {
+          if (!window.confirm(`「${item.title}」を完全に削除しますか？`)) return;
+          try {
+            await request(`${endpoint}/${item.id}`, { method: "DELETE" });
+            setMessage("削除しました。");
+            await loadNews();
+          } catch (error) { setMessage(error.message, true); }
+        });
+        actions.append(edit, toggle, remove);
+        article.append(heading, details, body, actions);
+        list.append(article);
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = document.querySelector("#news-id").value;
+      const updatedAtValue = document.querySelector("#updated-at").value;
+      const requestBody = {
+        title: document.querySelector("#title").value,
+        body: document.querySelector("#body").value,
+        announcementDate: document.querySelector("#announcement-date").value,
+        updatedAt: updatedAtValue ? `${updatedAtValue}:00` : null,
+        published: document.querySelector("#published").value === "true"
+      };
+      try {
+        await request(id ? `${endpoint}/${id}` : endpoint, {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(requestBody)
+        });
+        setMessage(id ? "更新しました。" : "追加しました。");
+        clearForm();
+        await loadNews();
+      } catch (error) { setMessage(error.message, true); }
+    });
+    document.querySelector("#cancel-edit").addEventListener("click", clearForm);
+    loadNews().catch((error) => setMessage(error.message, true));
+  </script>
+</body>
+</html>

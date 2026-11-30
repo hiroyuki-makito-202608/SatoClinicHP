@@ -1,6 +1,6 @@
 # Backend development environment
 
-This directory contains only the runnable Spring Boot skeleton. Business APIs and screens are intentionally not implemented.
+This directory contains the runnable Spring Boot application and the announcements feature. The other features in the requirements document are not implemented yet.
 
 ## Requirements
 
@@ -19,10 +19,12 @@ From the repository root, create an untracked `.env` file with local-only creden
 POSTGRES_DB=satoclinic
 POSTGRES_USER=satoclinic
 POSTGRES_PASSWORD=replace-with-a-long-random-local-password
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=replace-with-another-long-random-local-password
 '@ | Set-Content -Encoding ascii .env
 ```
 
-`.env` is ignored by Git. Do not put real credentials in source files. Spring Boot imports the local `.env` from the repository root when started from `backend/` and uses `POSTGRES_PASSWORD` for its database connection.
+`.env` is ignored by Git. Do not put real credentials in source files. Spring Boot imports the local `.env` from the repository root when started from `backend/`, uses `POSTGRES_PASSWORD` for its database connection, and uses the admin credentials for HTTP Basic authentication.
 
 ## Start local dependencies
 
@@ -35,6 +37,10 @@ Set-Location backend
 ```
 
 The application binds to `127.0.0.1:8081`, PostgreSQL to `127.0.0.1:5432`, Mailpit SMTP to `127.0.0.1:1025`, and the Mailpit inbox UI to `http://127.0.0.1:8025`.
+
+The public announcement API is `GET http://127.0.0.1:8081/api/news`; it returns up to five published notices, newest announcement date first. The Basic-authenticated management page is `http://127.0.0.1:8081/admin/news.html`; use `ADMIN_USERNAME` and `ADMIN_PASSWORD` from `.env`. The management API is under `/api/admin/news`. The existing `index.html` and `news.html` read from this local API, so the backend must be running while viewing those pages.
+
+The admin page supports creating, editing, archiving, restoring, and permanently deleting notices. The update date is set automatically on create/edit unless a manual date is entered. Restoring an archived notice may temporarily raise the published count above five; the next create operation archives the oldest published notices until the limit is available.
 
 Mailpit is the only configured mail endpoint for local development; no real mail server is configured. No mail feature is implemented in this skeleton.
 
