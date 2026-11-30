@@ -1,6 +1,6 @@
 # Backend development environment
 
-This directory contains the runnable Spring Boot application and the announcements feature. The other features in the requirements document are not implemented yet.
+This directory contains the runnable Spring Boot application, announcements, and the contact form. The appointment system is not implemented yet.
 
 ## Requirements
 
@@ -42,7 +42,7 @@ The public announcement API is `GET http://127.0.0.1:8081/api/news`; it returns 
 
 The admin page supports creating, editing, archiving, restoring, and permanently deleting notices. The update date is set automatically on create/edit unless a manual date is entered. Restoring an archived notice may temporarily raise the published count above five; the next create operation archives the oldest published notices until the limit is available.
 
-Mailpit is the only configured mail endpoint for local development; no real mail server is configured. No mail feature is implemented in this skeleton.
+The contact form is on the home page and posts to `POST /api/contact`. Name, email address, and message are required; phone is optional. Requests are validated and sent to the recipient specified in `docs/要件定義書.md`; the submitted content is not stored and no automatic reply is sent. The SMTP host and port are fixed to `localhost:1025` in the application configuration so the application uses the local Mailpit service; real mail delivery is not configured. View captured messages at `http://127.0.0.1:8025`.
 
 ## Build and test
 

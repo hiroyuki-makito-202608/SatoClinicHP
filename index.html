@@ -260,6 +260,20 @@
             <p>FAX：00-0000-0000</p>
             <p>メール：<a href="mailto:info@sato-clinic-test.jp">info@sato-clinic-test.jp</a></p>
             <a class="more-link faq-link" href="./faq.html">よくあるご質問について</a>
+            <form class="contact-form" data-contact-form>
+              <h4>お問い合わせフォーム</h4>
+              <p class="contact-form-note">送信内容は保存されず、開発環境ではMailpitで受信します。予約は受け付けていません。</p>
+              <label for="contact-name">氏名 <span>必須</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              <label for="contact-email">メールアドレス <span>必須</span></label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              <label for="contact-phone">電話番号 <span>任意</span></label>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+              <label for="contact-message">お問い合わせ内容 <span>必須</span></label>
+              <textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
+              <button class="small-button" type="submit">内容を送信</button>
+              <p class="contact-form-status" data-contact-status role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </div>
@@ -277,6 +291,7 @@
     <a class="to-top" href="#top" aria-label="ページ上部へ">↑</a>
   </footer>
   <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/contact.js" defer></script>
 </body>
 
 </html>
