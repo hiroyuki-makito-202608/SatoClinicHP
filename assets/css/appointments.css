@@ -12,8 +12,12 @@
 .appointment-card input, .appointment-card select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #b8c9be; border-radius: 6px; background: #fff; color: #26362c; font: inherit; }
 .slot-list-label { margin: 7px 0 0; font-weight: 600; }
 .slot-list-label span { color: #52665b; font-size: .85rem; font-weight: 400; }
-.slot-selection { display: grid; gap: 18px; }
-.slot-day h3 { margin: 0 0 8px; font-size: 1rem; }
+.slot-selection { display: grid; gap: 10px; }
+.slot-day { border: 1px solid #d8e4dc; border-radius: 7px; background: #fff; }
+.slot-day summary { padding: 12px; background: #edf6f0; font-weight: 600; cursor: pointer; }
+.slot-day[open] summary { border-bottom: 1px solid #d8e4dc; }
+.slot-day > p { padding: 0 12px; }
+.slot-day > .slot-table-wrap { margin: 12px; }
 .slot-table-wrap { overflow-x: auto; border: 1px solid #d8e4dc; border-radius: 7px; }
 .slot-table { width: 100%; border-collapse: collapse; text-align: left; }
 .slot-table th, .slot-table td { padding: 9px 12px; border-bottom: 1px solid #e5ece7; }

@@ -32,16 +32,16 @@ public class AppointmentRepository {
 
     public void insert(AppointmentRecord appointment) {
         jdbc.update("""
-                        INSERT INTO appointments (booking_number, patient_name, phone, email, starts_at, created_at)
-                        VALUES (?, ?, ?, ?, ?, ?)
+                        INSERT INTO appointments (booking_number, patient_name, phone, email, appointment_type, starts_at, created_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
                         """,
                 appointment.bookingNumber(), appointment.name(), appointment.phone(), appointment.email(),
-                appointment.startsAt(), appointment.createdAt());
+                appointment.appointmentType().name(), appointment.startsAt(), appointment.createdAt());
     }
 
     public Optional<AppointmentRecord> findForPatient(String bookingNumber, String phone) {
         List<AppointmentRecord> rows = jdbc.query("""
-                        SELECT booking_number, patient_name, phone, email, starts_at, created_at
+                        SELECT booking_number, patient_name, phone, email, appointment_type, starts_at, created_at
                         FROM appointments WHERE booking_number = ? AND phone = ?
                         """, this::mapRow, bookingNumber, phone);
         return rows.stream().findFirst();
@@ -58,14 +58,15 @@ public class AppointmentRepository {
 
     public List<AppointmentRecord> findAll() {
         return jdbc.query("""
-                        SELECT booking_number, patient_name, phone, email, starts_at, created_at
+                        SELECT booking_number, patient_name, phone, email, appointment_type, starts_at, created_at
                         FROM appointments ORDER BY starts_at, booking_number
                         """, this::mapRow);
     }
 
     private AppointmentRecord mapRow(ResultSet rs, int rowNum) throws SQLException {
         return new AppointmentRecord(rs.getString("booking_number"), rs.getString("patient_name"),
-                rs.getString("phone"), rs.getString("email"), rs.getObject("starts_at", LocalDateTime.class),
+                rs.getString("phone"), rs.getString("email"), AppointmentType.valueOf(rs.getString("appointment_type")),
+                rs.getObject("starts_at", LocalDateTime.class),
                 rs.getObject("created_at", LocalDateTime.class));
     }
 }

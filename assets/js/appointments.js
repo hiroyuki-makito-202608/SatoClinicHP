@@ -17,6 +17,12 @@
       .format(new Date(Date.UTC(year, month - 1, day, 12)));
   };
   const timeLabel = (value) => value.slice(0, 5);
+  const appointmentTypeLabel = (value) => ({
+    INTERNAL_MEDICINE: '内科診療（一般／生活習慣病／消化器系／呼吸器系）',
+    CHECKUP_AND_TESTS: '健康診断・各種検査',
+    SMOKING_CESSATION: '禁煙外来',
+    VACCINATION: '予防接種'
+  })[value] || '診療内容';
   const setStatus = (element, message, kind = '') => {
     element.textContent = message;
     element.dataset.kind = kind;
@@ -28,6 +34,11 @@
     slotSelection.textContent = slot
       ? `選択中：${dateLabel(date)} ${timeLabel(slot.startTime)}〜${timeLabel(slot.endTime)}`
       : '日時を選択してください。';
+    slotTables.querySelectorAll('.slot-day').forEach((day) => {
+      const containsSelection = [...day.querySelectorAll('[data-slot-value]')]
+        .some((button) => button.dataset.slotValue === value);
+      day.open = Boolean(value && containsSelection);
+    });
     slotTables.querySelectorAll('[data-slot-value]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.slotValue === value));
     });
@@ -55,11 +66,25 @@
     availability = await response.json();
     slotTables.replaceChildren();
     for (const day of availability) {
-      const daySection = document.createElement('section');
+      const daySection = document.createElement('details');
       daySection.className = 'slot-day';
-      const heading = document.createElement('h3');
-      heading.textContent = dateLabel(day.date);
+      daySection.dataset.date = day.date;
+      const heading = document.createElement('summary');
+      const availableCount = day.slots.filter((slot) => slot.available).length;
+      heading.textContent = `${dateLabel(day.date)}（空き ${availableCount}／${day.slots.length} 枠）`;
       daySection.append(heading);
+      daySection.addEventListener('toggle', () => {
+        if (daySection.open) {
+          if (slotInput.value && !slotInput.value.startsWith(`${daySection.dataset.date}|`)) {
+            slotInput.value = '';
+            slotSelection.textContent = '日時を選択してください。';
+            slotTables.querySelectorAll('[data-slot-value]').forEach((button) => button.setAttribute('aria-pressed', 'false'));
+          }
+          slotTables.querySelectorAll('.slot-day[open]').forEach((otherDay) => {
+            if (otherDay !== daySection) otherDay.open = false;
+          });
+        }
+      });
       if (!day.slots.length) {
         const closed = document.createElement('p');
         closed.textContent = 'この日の予約枠はありません。';
@@ -127,7 +152,9 @@
     number.append(badge);
     const when = document.createElement('p');
     when.textContent = `${dateLabel(booking.date)} ${timeLabel(booking.startTime)}〜${timeLabel(booking.endTime)}`;
-    result.append(heading, number, when);
+    const type = document.createElement('p');
+    type.textContent = `診療内容：${appointmentTypeLabel(booking.appointmentType)}`;
+    result.append(heading, number, type, when);
     details.append(result);
 
     const actions = document.createElement('div');
@@ -198,19 +225,21 @@
     }
     const [date, startTime] = String(data.get('slot')).split('|');
     try {
-      const result = await request('', { name: data.get('name'), phone: data.get('phone'), email: data.get('email') || null, date, startTime });
-      const message = document.createElement('span');
-      setStatus(createStatus, announceNotification(result, '予約'), 'success');
-      const confirmation = document.createElement('div'); confirmation.className = 'booking-result';
-      const title = document.createElement('h3'); title.textContent = '予約が確定しました';
-      const number = document.createElement('p'); number.append('予約番号：');
-      const badge = document.createElement('span'); badge.className = 'booking-number'; badge.textContent = result.bookingNumber; number.append(badge);
-      confirmation.append(title, number, document.createTextNode(`${dateLabel(result.date)} ${timeLabel(result.startTime)}〜${timeLabel(result.endTime)}`));
-      createStatus.after(confirmation);
-      createForm.reset();
-      await refreshAvailability();
-      document.querySelector('#manage-number').value = result.bookingNumber;
-      document.querySelector('#manage-phone').value = data.get('phone');
+      const result = await request('', { name: data.get('name'), phone: data.get('phone'), email: data.get('email') || null, appointmentType: data.get('appointmentType'), date, startTime });
+      const confirmation = {
+        bookingNumber: result.bookingNumber,
+        appointmentType: result.appointmentType,
+        date: result.date,
+        startTime: result.startTime,
+        endTime: result.endTime,
+        notificationSent: result.notificationSent
+      };
+      try {
+        sessionStorage.setItem('satoclinic.lastAppointment', JSON.stringify(confirmation));
+        window.location.assign('./appointment-complete.html');
+      } catch {
+        window.location.assign(`./appointment-complete.html?${new URLSearchParams(confirmation)}`);
+      }
     } catch (error) { setStatus(createStatus, error.message, 'error'); }
   });
   lookupForm.addEventListener('submit', async (event) => {

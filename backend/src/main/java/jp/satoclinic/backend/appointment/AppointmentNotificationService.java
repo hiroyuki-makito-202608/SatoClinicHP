@@ -23,6 +23,7 @@ public class AppointmentNotificationService {
                 .append("予約番号: ").append(appointment.bookingNumber()).append('\n')
                 .append("氏名: ").append(appointment.name()).append('\n')
                 .append("電話番号: ").append(appointment.phone()).append('\n')
+                .append("診療内容: ").append(appointment.appointmentType().label()).append('\n')
                 .append("メールアドレス: ").append(appointment.email() == null ? "未入力" : appointment.email()).append('\n');
         if (previousSlot != null) body.append("変更前: ").append(previousSlot).append('\n');
         body.append("日時: ").append(appointment.startsAt().toLocalDate()).append(' ')

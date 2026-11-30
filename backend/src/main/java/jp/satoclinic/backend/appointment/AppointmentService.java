@@ -53,7 +53,7 @@ public class AppointmentService {
         String bookingNumber = UUID.randomUUID().toString().replace("-", "")
                 .substring(0, 12).toUpperCase(Locale.ROOT);
         AppointmentRecord appointment = new AppointmentRecord(bookingNumber, request.name().trim(),
-                request.phone().trim(), blankToNull(request.email()), startsAt, LocalDateTime.now(clock));
+                request.phone().trim(), blankToNull(request.email()), request.appointmentType(), startsAt, LocalDateTime.now(clock));
         try {
             repository.insert(appointment);
         } catch (DuplicateKeyException exception) {
@@ -77,7 +77,7 @@ public class AppointmentService {
             throw new AppointmentConflictException();
         }
         AppointmentRecord changed = new AppointmentRecord(previous.bookingNumber(), previous.name(), previous.phone(),
-                previous.email(), startsAt, previous.createdAt());
+                previous.email(), previous.appointmentType(), startsAt, previous.createdAt());
         String previousSlot = previous.startsAt().toLocalDate() + " " + previous.startsAt().toLocalTime();
         boolean notified = notifications.send("予約変更", changed, previousSlot);
         return AppointmentConfirmation.from(changed, notified);

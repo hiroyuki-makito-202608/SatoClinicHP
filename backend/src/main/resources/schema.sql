@@ -15,9 +15,13 @@ CREATE TABLE IF NOT EXISTS appointments (
     patient_name VARCHAR(100) NOT NULL,
     phone VARCHAR(30) NOT NULL,
     email VARCHAR(254),
+    appointment_type VARCHAR(32) NOT NULL DEFAULT 'INTERNAL_MEDICINE',
     starts_at TIMESTAMP NOT NULL UNIQUE,
     created_at TIMESTAMP NOT NULL
 );
+
+ALTER TABLE appointments
+    ADD COLUMN IF NOT EXISTS appointment_type VARCHAR(32) NOT NULL DEFAULT 'INTERNAL_MEDICINE';
 
 CREATE INDEX IF NOT EXISTS idx_appointments_starts_at
     ON appointments (starts_at);

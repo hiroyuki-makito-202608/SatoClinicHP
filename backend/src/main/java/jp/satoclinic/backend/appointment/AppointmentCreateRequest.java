@@ -12,5 +12,6 @@ public record AppointmentCreateRequest(
         @NotBlank @Size(max = 100) String name,
         @NotBlank @Size(max = 30) String phone,
         @Email @Size(max = 254) String email,
+        @NotNull AppointmentType appointmentType,
         @NotNull LocalDate date,
         @NotNull LocalTime startTime) {}
