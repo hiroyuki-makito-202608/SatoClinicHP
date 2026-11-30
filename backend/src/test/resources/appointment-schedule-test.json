@@ -1,0 +1,15 @@
+{
+  "weekdays": {
+    "monday": [{"start": "08:00", "end": "09:00"}],
+    "tuesday": [{"start": "08:00", "end": "09:00"}],
+    "wednesday": [{"start": "08:00", "end": "09:00"}],
+    "thursday": [],
+    "friday": [{"start": "08:00", "end": "09:00"}],
+    "saturday": [{"start": "08:00", "end": "09:00"}],
+    "sunday": []
+  },
+  "dateOverrides": {
+    "2030-01-02": {"closed": true},
+    "2030-01-03": {"closed": false, "sessions": [{"start": "10:00", "end": "10:40"}]}
+  }
+}

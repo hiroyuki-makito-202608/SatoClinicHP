@@ -10,3 +10,15 @@ CREATE TABLE IF NOT EXISTS announcements (
 CREATE INDEX IF NOT EXISTS idx_announcements_public_date
     ON announcements (published, announcement_date DESC, id DESC);
 
+CREATE TABLE IF NOT EXISTS appointments (
+    booking_number VARCHAR(12) PRIMARY KEY,
+    patient_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    email VARCHAR(254),
+    starts_at TIMESTAMP NOT NULL UNIQUE,
+    created_at TIMESTAMP NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_appointments_starts_at
+    ON appointments (starts_at);
+

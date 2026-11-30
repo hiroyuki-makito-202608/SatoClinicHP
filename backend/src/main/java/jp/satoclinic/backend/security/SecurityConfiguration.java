@@ -19,9 +19,11 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.GET, "/api/news").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/contact").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/appointments/slots").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/appointments", "/api/appointments/manage/**").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/admin/**", "/api/contact"))
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/admin/**", "/api/contact", "/api/appointments/**"))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .cors(Customizer.withDefaults());
         return http.build();
@@ -39,9 +41,15 @@ public class SecurityConfiguration {
         contactApi.setAllowedMethods(java.util.List.of("POST", "OPTIONS"));
         contactApi.setAllowedHeaders(java.util.List.of("Accept", "Content-Type"));
 
+        CorsConfiguration appointmentApi = new CorsConfiguration();
+        appointmentApi.setAllowedOrigins(java.util.List.of("*"));
+        appointmentApi.setAllowedMethods(java.util.List.of("GET", "POST", "OPTIONS"));
+        appointmentApi.setAllowedHeaders(java.util.List.of("Accept", "Content-Type"));
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/news", publicApi);
         source.registerCorsConfiguration("/api/contact", contactApi);
+        source.registerCorsConfiguration("/api/appointments/**", appointmentApi);
         return source;
     }
 }

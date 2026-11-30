@@ -1,0 +1,12 @@
+package jp.satoclinic.backend.appointment;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+public record AppointmentConfirmation(String bookingNumber, String name, LocalDate date,
+                                     LocalTime startTime, LocalTime endTime, Boolean notificationSent) {
+    static AppointmentConfirmation from(AppointmentRecord record, Boolean notificationSent) {
+        return new AppointmentConfirmation(record.bookingNumber(), record.name(), record.startsAt().toLocalDate(),
+                record.startsAt().toLocalTime(), record.startsAt().toLocalTime().plusMinutes(20), notificationSent);
+    }
+}

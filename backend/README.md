@@ -1,6 +1,6 @@
 # Backend development environment
 
-This directory contains the runnable Spring Boot application, announcements, and the contact form. The appointment system is not implemented yet.
+This directory contains the runnable Spring Boot application, announcements, the contact form, and appointment booking.
 
 For step-by-step manual checks, see [the Japanese testing guide](../docs/%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB.md).
 
@@ -43,6 +43,8 @@ The application binds to `127.0.0.1:8081`, PostgreSQL to `127.0.0.1:5432`, Mailp
 The public announcement API is `GET http://127.0.0.1:8081/api/news`; it returns up to five published notices, newest announcement date first. The Basic-authenticated management page is `http://127.0.0.1:8081/admin/news.html`; use `ADMIN_USERNAME` and `ADMIN_PASSWORD` from `.env`. The management API is under `/api/admin/news`. The existing `index.html` and `news.html` read from this local API, so the backend must be running while viewing those pages.
 
 The admin page supports creating, editing, archiving, restoring, and permanently deleting notices. The update date is set automatically on create/edit unless a manual date is entered. Restoring an archived notice may temporarily raise the published count above five; the next create operation archives the oldest published notices until the limit is available.
+
+The appointment page is `../appointment.html`. It supports booking, lookup, rescheduling, and cancellation with the booking number and phone number. The authenticated appointment list is `http://127.0.0.1:8081/admin/appointments.html`. Appointment availability is generated from `src/main/resources/appointment-schedule.json`; adjust weekly sessions or date overrides there and restart Spring Boot to apply changes. Appointment notices go only to the fixed clinic address in the requirements and are captured locally by Mailpit. The patient does not receive email.
 
 The contact form is on the home page and posts to `POST /api/contact`. Name, email address, and message are required; phone is optional. Requests are validated and sent to the recipient specified in `docs/要件定義書.md`; the submitted content is not stored and no automatic reply is sent. The SMTP host and port are fixed to `localhost:1025` in the application configuration so the application uses the local Mailpit service; real mail delivery is not configured. View captured messages at `http://127.0.0.1:8025`.
 

@@ -1,0 +1,15 @@
+package jp.satoclinic.backend.appointment;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.time.Clock;
+import java.time.ZoneId;
+
+@Configuration
+public class AppointmentClockConfiguration {
+    @Bean
+    Clock appointmentClock() {
+        return Clock.system(ZoneId.of("Asia/Tokyo"));
+    }
+}

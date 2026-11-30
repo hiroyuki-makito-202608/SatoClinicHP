@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>診察予約｜佐藤医院</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/appointments.css">
+  <script src="./assets/js/appointments.js" defer></script>
+</head>
+<body class="appointment-page">
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="佐藤医院トップ"><img src="./assets/images/Logo/logo.png" alt="佐藤医院 Sato Clinic"></a>
+    <a class="more-link" href="./index.html">トップページへ戻る</a>
+  </div></header>
+  <main class="appointment-main">
+    <div class="appointment-heading"><p class="hero-kicker">Sato Clinic</p><h1>診察予約</h1>
+      <p>予約可能期間は明日から7日後までです。1枠20分で、予約はすぐに確定します。</p>
+      <p class="appointment-notice">祝祭日は通常診療していますが、休診日の場合があります。予約枠をご確認ください。</p>
+    </div>
+    <section class="appointment-card" aria-labelledby="new-booking-title">
+      <h2 id="new-booking-title">新しい予約</h2>
+      <form data-create-form>
+        <label for="booking-name">氏名 <span>必須</span></label>
+        <input id="booking-name" name="name" autocomplete="name" maxlength="100" required>
+        <label for="booking-phone">電話番号 <span>必須</span></label>
+        <input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+        <label for="booking-email">メールアドレス <span>任意</span></label>
+        <input id="booking-email" name="email" type="email" autocomplete="email" maxlength="254">
+        <p class="slot-list-label">予約枠 <span>空き枠を選択</span></p>
+        <div class="slot-selection" data-slot-tables aria-live="polite">空き枠を読み込み中...</div>
+        <input id="booking-slot" name="slot" type="hidden">
+        <p data-slot-selection class="form-note">日時を選択してください。</p>
+        <p class="form-note">入力したメールアドレスへの自動返信はありません。予約番号を控えてください。</p>
+        <button class="small-button" type="submit">予約を確定する</button>
+        <p data-create-status class="appointment-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="appointment-card" aria-labelledby="manage-booking-title">
+      <h2 id="manage-booking-title">予約の確認・変更・キャンセル</h2>
+      <form data-lookup-form>
+        <label for="manage-number">予約番号 <span>必須</span></label>
+        <input id="manage-number" name="bookingNumber" autocomplete="off" maxlength="12" required>
+        <label for="manage-phone">予約時の電話番号 <span>必須</span></label>
+        <input id="manage-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+        <button class="small-button" type="submit">予約を確認する</button>
+      </form>
+      <p data-manage-status class="appointment-status" role="status" aria-live="polite"></p>
+      <div data-booking-details hidden></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p class="disclaimer">本サイトは職業訓練の学習用サンプルです。実在の患者情報を入力しないでください。</p></div></footer>
+</body>
+</html>

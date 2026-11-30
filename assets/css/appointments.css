@@ -1,0 +1,38 @@
+.appointment-page { background: var(--mint, #f4f8f5); }
+.appointment-main { width: min(900px, calc(100% - 36px)); margin: 0 auto; padding: 44px 0 64px; }
+.appointment-heading { margin: 0 auto 28px; text-align: center; }
+.appointment-heading h1 { margin: 0 0 8px; color: var(--green-dark, #236448); font-size: 2rem; }
+.appointment-heading p { margin: 8px 0; }
+.appointment-notice, .form-note { color: #52665b; font-size: .92rem; }
+.appointment-card { margin: 22px 0; padding: 26px clamp(18px, 5vw, 42px); border: 1px solid #d8e4dc; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(20,60,40,.06); }
+.appointment-card h2 { margin: 0 0 20px; color: var(--green-dark, #236448); font-size: 1.35rem; }
+.appointment-card form { display: grid; gap: 9px; }
+.appointment-card label { margin-top: 7px; font-weight: 600; }
+.appointment-card label span { color: #a34f3d; font-size: .8rem; }
+.appointment-card input, .appointment-card select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #b8c9be; border-radius: 6px; background: #fff; color: #26362c; font: inherit; }
+.slot-list-label { margin: 7px 0 0; font-weight: 600; }
+.slot-list-label span { color: #52665b; font-size: .85rem; font-weight: 400; }
+.slot-selection { display: grid; gap: 18px; }
+.slot-day h3 { margin: 0 0 8px; font-size: 1rem; }
+.slot-table-wrap { overflow-x: auto; border: 1px solid #d8e4dc; border-radius: 7px; }
+.slot-table { width: 100%; border-collapse: collapse; text-align: left; }
+.slot-table th, .slot-table td { padding: 9px 12px; border-bottom: 1px solid #e5ece7; }
+.slot-table th { background: #edf6f0; font-weight: 600; }
+.slot-table tr:last-child td { border-bottom: 0; }
+.slot-status { display: inline-block; min-width: 4em; padding: 2px 8px; border-radius: 999px; text-align: center; font-size: .88rem; }
+.slot-status.is-available { background: #e6f4eb; color: #17613d; }
+.slot-status.is-booked { background: #f1e9e7; color: #843c31; }
+.slot-action { padding: 5px 12px; border: 1px solid #6b9279; border-radius: 5px; background: #fff; color: #236448; cursor: pointer; font: inherit; }
+.slot-action[aria-pressed="true"] { background: #236448; color: #fff; }
+.slot-action:disabled { border-color: #c5d0c9; background: #f4f6f4; color: #6d7770; cursor: default; }
+.appointment-card button { justify-self: start; margin-top: 10px; }
+.appointment-status { min-height: 1.5em; margin: 10px 0 0; }
+.appointment-status[data-kind="error"] { color: #a12c24; }
+.appointment-status[data-kind="success"] { color: #17613d; }
+.booking-result { margin-top: 16px; padding: 16px; border-radius: 8px; background: #edf6f0; }
+.booking-result h3 { margin: 0 0 8px; }
+.booking-number { padding: 3px 8px; border: 1px solid #a6bdac; border-radius: 5px; font-size: 1.25rem; font-weight: 700; letter-spacing: .08em; }
+.manage-actions { display: grid; gap: 14px; margin-top: 16px; }
+.manage-actions form { padding-top: 12px; border-top: 1px solid #d8e4dc; }
+.cancel-button { border: 1px solid #a34f3d; background: #fff; color: #8d382a; }
+@media(max-width:600px) { .appointment-main { width: calc(100% - 24px); padding-top: 28px; } .appointment-card { padding: 21px 17px; } }

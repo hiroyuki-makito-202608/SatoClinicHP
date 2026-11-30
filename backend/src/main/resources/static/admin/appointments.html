@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>予約一覧｜管理</title>
+  <style>
+    body{margin:0;background:#f3f7f4;color:#26362c;font:16px/1.6 system-ui,sans-serif}main{width:min(1100px,calc(100% - 32px));margin:36px auto}h1{color:#236448}.table-wrap{overflow:auto;background:#fff;border:1px solid #d8e4dc;border-radius:8px}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:12px;text-align:left;border-bottom:1px solid #e2ebe5}th{background:#edf6f0}#status{min-height:1.5em}
+  </style>
+</head>
+<body><main>
+  <p><a href="/admin/news.html">お知らせ管理へ</a></p>
+  <h1>予約一覧</h1>
+  <p>予約日時の早い順に表示します。予約の変更・キャンセルは患者様ご本人が予約番号と電話番号で行います。</p>
+  <p id="status" role="status" aria-live="polite">読み込み中...</p>
+  <div class="table-wrap"><table><thead><tr><th>予約日時</th><th>予約番号</th><th>氏名</th><th>電話番号</th><th>メールアドレス</th><th>登録日時</th></tr></thead><tbody id="appointments"></tbody></table></div>
+</main>
+<script>
+  const status = document.querySelector('#status');
+  const body = document.querySelector('#appointments');
+  fetch('/api/admin/appointments').then((response) => {
+    if (!response.ok) throw new Error('予約一覧を読み込めませんでした。認証状態をご確認ください。');
+    return response.json();
+  }).then((items) => {
+    body.replaceChildren();
+    for (const item of items) {
+      const row = document.createElement('tr');
+      for (const value of [item.startsAt.replace('T', ' ').slice(0, 16), item.bookingNumber, item.name, item.phone, item.email || '—', item.createdAt.replace('T', ' ').slice(0, 16)]) {
+        const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+      }
+      body.append(row);
+    }
+    status.textContent = items.length ? `${items.length}件の予約` : '予約はありません。';
+  }).catch((error) => { status.textContent = error.message; });
+</script></body></html>
