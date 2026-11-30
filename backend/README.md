@@ -2,6 +2,8 @@
 
 This directory contains the runnable Spring Boot application, announcements, and the contact form. The appointment system is not implemented yet.
 
+For step-by-step manual checks, see [the Japanese testing guide](../docs/%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB.md).
+
 ## Requirements
 
 - JDK 21
