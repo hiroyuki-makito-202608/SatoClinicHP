@@ -1,0 +1,9 @@
+.git
+.env
+.maven-cache
+.maven-bootstrap
+backend/target
+backend/.mvn-cache
+**/target
+**/.DS_Store
+**/Thumbs.db

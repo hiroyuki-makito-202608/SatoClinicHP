@@ -1,5 +1,6 @@
 (() => {
-  const API = 'http://127.0.0.1:8081/api/appointments';
+  const apiBaseUrl = window.location.protocol === 'file:' ? 'http://127.0.0.1:8081' : window.location.origin;
+  const API = `${apiBaseUrl}/api/appointments`;
   const createForm = document.querySelector('[data-create-form]');
   const lookupForm = document.querySelector('[data-lookup-form]');
   const slotInput = document.querySelector('#booking-slot');

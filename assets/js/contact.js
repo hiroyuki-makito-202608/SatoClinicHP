@@ -1,6 +1,7 @@
 "use strict";
 
 const contactForm = document.querySelector("[data-contact-form]");
+const apiBaseUrl = window.location.protocol === "file:" ? "http://127.0.0.1:8081" : window.location.origin;
 
 if (contactForm) {
   const status = contactForm.querySelector("[data-contact-status]");
@@ -15,7 +16,7 @@ if (contactForm) {
     const payload = Object.fromEntries(formData.entries());
 
     try {
-      const response = await fetch("http://127.0.0.1:8081/api/contact", {
+      const response = await fetch(`${apiBaseUrl}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)

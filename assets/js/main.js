@@ -29,7 +29,8 @@ const newsSummary = document.querySelector("[data-news-summary]");
 const newsArchive = document.querySelector("[data-news-archive]");
 
 if (newsSummary || newsArchive) {
-  const announcementsUrl = "http://127.0.0.1:8081/api/news";
+  const apiBaseUrl = window.location.protocol === "file:" ? "http://127.0.0.1:8081" : window.location.origin;
+  const announcementsUrl = `${apiBaseUrl}/api/news`;
   const formatDate = (value) => {
     const [year, month, day] = value.split("-").map(Number);
     return new Intl.DateTimeFormat("ja-JP").format(new Date(year, month - 1, day));
