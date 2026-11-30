@@ -19,11 +19,10 @@ From the repository root, create an untracked `.env` file with local-only creden
 POSTGRES_DB=satoclinic
 POSTGRES_USER=satoclinic
 POSTGRES_PASSWORD=replace-with-a-long-random-local-password
-SPRING_DATASOURCE_PASSWORD=replace-with-a-long-random-local-password
 '@ | Set-Content -Encoding ascii .env
 ```
 
-Use the same value for `POSTGRES_PASSWORD` and `SPRING_DATASOURCE_PASSWORD`. `.env` is ignored by Git. Do not put real credentials in source files.
+`.env` is ignored by Git. Do not put real credentials in source files. Spring Boot imports the local `.env` from the repository root when started from `backend/` and uses `POSTGRES_PASSWORD` for its database connection.
 
 ## Start local dependencies
 
